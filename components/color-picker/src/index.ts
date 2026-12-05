@@ -29,11 +29,19 @@ export default class ColorPicker extends Controller<HTMLElement> {
       components: this.componentOptions,
     })
 
+    const { root, app } = this.picker.getRoot() as { root: HTMLElement; app: HTMLElement }
+    root.setAttribute(`data-${this.identifier}-target`, "button")
+    app.setAttribute("data-turbo-temporary", "")
+
     this.picker.on("save", this.onSave)
   }
 
   disconnect() {
+    if (!this.picker) return
+
+    const { app } = this.picker.getRoot() as { app: HTMLElement }
     this.picker.destroy()
+    app.remove()
   }
 
   onSave(color: Pickr.HSVaColor) {
